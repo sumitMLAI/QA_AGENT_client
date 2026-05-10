@@ -1,0 +1,416 @@
+{
+  "generated_at": "2026-05-10T06:52:24.772380+00:00",
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "pass_rate": "100%"
+  },
+  "results": [
+    {
+      "id": "T01",
+      "name": "Health check",
+      "method": "GET",
+      "url": "http://localhost:8000/health",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 3.4,
+      "tier_check": null,
+      "response": {
+        "status": "ok",
+        "redis": {
+          "status": "ok",
+          "version": "7.0.15"
+        },
+        "vectors_indexed": 0
+      }
+    },
+    {
+      "id": "T02",
+      "name": "HOT lead \u2014 public",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify/public",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 5233.5,
+      "tier_check": true,
+      "response": {
+        "lead_id": "89c7b305-eca0-4185-846c-b8ec93cd6de3",
+        "classification": {
+          "tier": "hot",
+          "score": 95.0,
+          "breakdown": {
+            "budget_score": 25.0,
+            "timeline_score": 25.0,
+            "message_intent_score": 30.0,
+            "completeness_score": 15.0,
+            "total": 95.0
+          },
+          "reasoning": "Score 95.0 \u2014 strong budget, urgent timeline, clear purchase intent."
+        },
+        "personalized_response": "Hi Sarah Chen,\n\nThanks for reaching out \u2014 sounds like you're ready to move forward. Let's set up a quick call to align on your goals and get a proposal over to you.\n\nWhen works best for you this week?\n\nBest,\nThe VARYNT Team",
+        "next_action": "Schedule discovery call within 2 hours \u2014 assign to senior sales rep",
+        "processed_at": "2026-05-10T06:52:24.090689Z"
+      }
+    },
+    {
+      "id": "T03",
+      "name": "WARM lead \u2014 public",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify/public",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 216.0,
+      "tier_check": true,
+      "response": {
+        "lead_id": "55cc0d3f-3ad5-40bc-a924-e93d2a60bcd1",
+        "classification": {
+          "tier": "warm",
+          "score": 56.0,
+          "breakdown": {
+            "budget_score": 10.0,
+            "timeline_score": 18.0,
+            "message_intent_score": 18.0,
+            "completeness_score": 10.0,
+            "total": 56.0
+          },
+          "reasoning": "Score 56.0 \u2014 buying signals present, needs nurturing."
+        },
+        "personalized_response": "Hi Marcus Rivera,\n\nGreat to hear from you. We've helped businesses like yours get real results and I think we can do the same for you. Would a 20-minute call work?\n\nBest,\nThe VARYNT Team",
+        "next_action": "Add to nurture sequence \u2014 follow up in 48 hours with case study",
+        "processed_at": "2026-05-10T06:52:24.307017Z"
+      }
+    },
+    {
+      "id": "T04",
+      "name": "COLD lead \u2014 public",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify/public",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 206.1,
+      "tier_check": true,
+      "response": {
+        "lead_id": "56042e6d-5cf3-47de-ad41-5389b465b529",
+        "classification": {
+          "tier": "cold",
+          "score": 23.0,
+          "breakdown": {
+            "budget_score": 0.0,
+            "timeline_score": 5.0,
+            "message_intent_score": 18.0,
+            "completeness_score": 0.0,
+            "total": 23.0
+          },
+          "reasoning": "Score 23.0 \u2014 early-stage or exploratory inquiry."
+        },
+        "personalized_response": "Hi Jamie Lee,\n\nThanks for getting in touch. Happy to help you explore your options \u2014 I'll send over some resources that might be useful at this stage.\n\nBest,\nThe VARYNT Team",
+        "next_action": "Add to drip campaign \u2014 review in 30 days",
+        "processed_at": "2026-05-10T06:52:24.513130Z"
+      }
+    },
+    {
+      "id": "T05",
+      "name": "Authenticated \u2014 valid key",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 221.2,
+      "tier_check": true,
+      "response": {
+        "lead_id": "975af70d-46fa-46d3-8e7b-8027c3ebd34e",
+        "classification": {
+          "tier": "hot",
+          "score": 95.0,
+          "breakdown": {
+            "budget_score": 30.0,
+            "timeline_score": 25.0,
+            "message_intent_score": 30.0,
+            "completeness_score": 10.0,
+            "total": 95.0
+          },
+          "reasoning": "Score 95.0 \u2014 strong budget, urgent timeline, clear purchase intent."
+        },
+        "personalized_response": "Hi Priya Sharma,\n\nThanks for reaching out \u2014 sounds like you're ready to move forward. Let's set up a quick call to align on your goals and get a proposal over to you.\n\nWhen works best for you this week?\n\nBest,\nThe VARYNT Team",
+        "next_action": "Schedule discovery call within 2 hours \u2014 assign to senior sales rep",
+        "processed_at": "2026-05-10T06:52:24.733848Z"
+      }
+    },
+    {
+      "id": "T06",
+      "name": "Authenticated \u2014 missing key",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify",
+      "expect_status": 422,
+      "status": "PASS",
+      "actual_status": 422,
+      "elapsed_ms": 1.8,
+      "tier_check": null,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "header",
+              "X-API-Key"
+            ],
+            "msg": "Field required",
+            "input": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "name": "Authenticated \u2014 wrong key",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify",
+      "expect_status": 401,
+      "status": "PASS",
+      "actual_status": 401,
+      "elapsed_ms": 0.8,
+      "tier_check": null,
+      "response": {
+        "detail": "Invalid API key"
+      }
+    },
+    {
+      "id": "T08",
+      "name": "Validation \u2014 invalid email",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify/public",
+      "expect_status": 422,
+      "status": "PASS",
+      "actual_status": 422,
+      "elapsed_ms": 1.4,
+      "tier_check": null,
+      "response": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "email"
+            ],
+            "msg": "value is not a valid email address: An email address must have an @-sign.",
+            "input": "not-an-email",
+            "ctx": {
+              "reason": "An email address must have an @-sign."
+            }
+          },
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "message"
+            ],
+            "msg": "String should have at least 5 characters",
+            "input": "test",
+            "ctx": {
+              "min_length": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "name": "Validation \u2014 missing fields",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify/public",
+      "expect_status": 422,
+      "status": "PASS",
+      "actual_status": 422,
+      "elapsed_ms": 1.1,
+      "tier_check": null,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "email"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "No Email"
+            }
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "message"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "No Email"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "name": "Dedup \u2014 same email within 5 min",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/leads/qualify/public",
+      "expect_status": 429,
+      "status": "PASS",
+      "actual_status": 429,
+      "elapsed_ms": 1.9,
+      "tier_check": null,
+      "response": {
+        "detail": "We already received your enquiry. Please wait a few minutes before resubmitting."
+      }
+    },
+    {
+      "id": "T11",
+      "name": "Vector search \u2014 semantic query",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/search/leads",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 14.4,
+      "tier_check": null,
+      "response": {
+        "query": "digital marketing agency proposal pricing",
+        "total_indexed": 4,
+        "results": [
+          {
+            "lead_id": "89c7b305-eca0-4185-846c-b8ec93cd6de3",
+            "text": "We're ready to start immediately. Need a proposal for a full digital marketing overhaul. What's your pricing? | Company: TechCorp | Budget: $50k | Timeline: ASAP",
+            "similarity": 0.6736,
+            "metadata": {
+              "company": "TechCorp",
+              "email": "sarah.hot@techcorp.io",
+              "lead_id": "89c7b305-eca0-4185-846c-b8ec93cd6de3",
+              "name": "Sarah Chen",
+              "score": 95.0,
+              "source": "website_form",
+              "tier": "hot"
+            }
+          },
+          {
+            "lead_id": "975af70d-46fa-46d3-8e7b-8027c3ebd34e",
+            "text": "We need to hire an agency for a large-scale campaign. Ready to sign a contract. | Company: Enterprise Ltd | Budget: $100k | Timeline: immediately",
+            "similarity": 0.4678,
+            "metadata": {
+              "company": "Enterprise Ltd",
+              "email": "priya.auth@enterprise.com",
+              "lead_id": "975af70d-46fa-46d3-8e7b-8027c3ebd34e",
+              "name": "Priya Sharma",
+              "score": 95.0,
+              "source": "api",
+              "tier": "hot"
+            }
+          },
+          {
+            "lead_id": "55cc0d3f-3ad5-40bc-a924-e93d2a60bcd1",
+            "text": "I'm interested in your SEO services. We're evaluating a few agencies right now. | Company: StartupCo | Budget: $5k | Timeline: 3 months",
+            "similarity": 0.4059,
+            "metadata": {
+              "company": "StartupCo",
+              "email": "marcus.warm@startup.co",
+              "lead_id": "55cc0d3f-3ad5-40bc-a924-e93d2a60bcd1",
+              "name": "Marcus Rivera",
+              "score": 56.0,
+              "source": "chat_widget",
+              "tier": "warm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "name": "Vector search \u2014 tier filter (hot only)",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/search/leads",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 12.4,
+      "tier_check": null,
+      "response": {
+        "query": "ready to start campaign",
+        "total_indexed": 4,
+        "results": [
+          {
+            "lead_id": "975af70d-46fa-46d3-8e7b-8027c3ebd34e",
+            "text": "We need to hire an agency for a large-scale campaign. Ready to sign a contract. | Company: Enterprise Ltd | Budget: $100k | Timeline: immediately",
+            "similarity": 0.4702,
+            "metadata": {
+              "company": "Enterprise Ltd",
+              "email": "priya.auth@enterprise.com",
+              "lead_id": "975af70d-46fa-46d3-8e7b-8027c3ebd34e",
+              "name": "Priya Sharma",
+              "score": 95.0,
+              "source": "api",
+              "tier": "hot"
+            }
+          },
+          {
+            "lead_id": "89c7b305-eca0-4185-846c-b8ec93cd6de3",
+            "text": "We're ready to start immediately. Need a proposal for a full digital marketing overhaul. What's your pricing? | Company: TechCorp | Budget: $50k | Timeline: ASAP",
+            "similarity": 0.3206,
+            "metadata": {
+              "company": "TechCorp",
+              "email": "sarah.hot@techcorp.io",
+              "lead_id": "89c7b305-eca0-4185-846c-b8ec93cd6de3",
+              "name": "Sarah Chen",
+              "score": 95.0,
+              "source": "website_form",
+              "tier": "hot"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T13",
+      "name": "Vector search \u2014 stats",
+      "method": "GET",
+      "url": "http://localhost:8000/api/v1/search/stats",
+      "expect_status": 200,
+      "status": "PASS",
+      "actual_status": 200,
+      "elapsed_ms": 1.4,
+      "tier_check": null,
+      "response": {
+        "total_indexed": 4
+      }
+    },
+    {
+      "id": "T14",
+      "name": "Vector search \u2014 no auth",
+      "method": "POST",
+      "url": "http://localhost:8000/api/v1/search/leads",
+      "expect_status": 422,
+      "status": "PASS",
+      "actual_status": 422,
+      "elapsed_ms": 1.0,
+      "tier_check": null,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "header",
+              "X-API-Key"
+            ],
+            "msg": "Field required",
+            "input": null
+          }
+        ]
+      }
+    }
+  ]
+}
